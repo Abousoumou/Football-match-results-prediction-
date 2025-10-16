@@ -1,0 +1,128 @@
+<FootballResultsPredictor>:
+    canvas.before:
+        Color:
+            rgba: 0.259, 0.424, 0.6, 1  # Background color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [15]
+
+    Label:
+        text: "GET IT HERE WITH : FRP"
+        size_hint: None, None
+        size: "300dp", "40dp"
+        color: 1, 1, 1, 1  # White color
+        font_size: 55
+        bold: True
+        pos_hint: {"center_x": 0.5, "center_y": 0.97}
+    
+    Label:
+        text: "Enter the Number of Matches:"
+        size_hint: None, None
+        size: "180dp", "30dp"
+        color: 0.902, 0.82, 0.502, 1
+        bold: True
+        pos_hint: {"center_x": 0.5, "center_y": 0.9}
+
+    TextInput:
+        id: matches_input
+        size_hint: None, None
+        size: "100dp", "60dp"
+        halign: 'center'
+        valign: 'middle'
+        font_size: 80
+        pos_hint: {"center_x": 0.5, "center_y": 0.84}
+
+    Label:
+        text: "Enter Maximum Number of '2's:"
+        size_hint: None, None
+        size: "180dp", "30dp"
+        color: 0.902, 0.82, 0.502, 1
+        bold: True
+        pos_hint: {"center_x": 0.5, "center_y": 0.75}
+
+    TextInput:
+        id: digit_two_input
+        size_hint: None, None
+        size: "100dp", "60dp"
+        halign: 'center'
+        valign: 'middle'
+        font_size: 80
+        pos_hint: {"center_x": 0.5, "center_y": 0.69}
+
+    Label:
+        text: "Enter Minimum Number of '1's:"
+        size_hint: None, None
+        size: "180dp", "30dp"
+        color: 0.902, 0.82, 0.502, 1
+        bold: True
+        pos_hint: {"center_x": 0.5, "center_y": 0.6}
+
+    TextInput:
+        id: digit_one_input
+        size_hint: None, None
+        size: "100dp", "60dp"
+        halign: 'center'
+        valign: 'middle'
+        font_size: 80
+        pos_hint: {"center_x": 0.5, "center_y": 0.54}
+
+    Label:
+        text: "Enter Minimum Number of 'X's:"
+        size_hint: None, None
+        size: "180dp", "30dp"
+        color: 0.902, 0.82, 0.502, 1
+        bold: True
+        pos_hint: {"center_x": 0.5, "center_y": 0.45}
+
+    TextInput:
+        id: digit_x_input
+        size_hint: None, None
+        size: "100dp", "60dp"
+        halign: 'center'
+        valign: 'middle'
+        font_size: 80
+        pos_hint: {"center_x": 0.5, "center_y": 0.39}
+
+    Button:
+        text: "Generate Combinations"
+        on_press: root.generate_combinations()
+        size_hint: None, None
+        size: "200dp", "50dp"
+        pos_hint: {"center_x": 0.5, "center_y": 0.25}
+        background_color: 0.5, 0.6, 0.5, 1  # Light blue color
+        color: 1, 1, 1, 1  # White text color
+        bold: True
+        font_size: 30
+        canvas.before:
+            Color:
+                rgba: 0, 0, 0, 0.2  # Shadow color
+            RoundedRectangle:
+                pos: self.pos[0] + 5, self.pos[1] - 5  # Offset shadow position
+                size: self.size
+                radius: [20]  # Rounded corners with a radius of 20
+
+    Label:
+        id: total_combinations_label
+        text: "==> Total combinations: 0"
+        size_hint: None, None
+        size: "250dp", "30dp"
+        color: 0.576, 0.961, 0.325, 1
+        pos_hint: {"center_x": 0.25, "center_y": 0.15}
+
+    Label:
+        id: cost_label
+        text: "==> Cost: 0 TND"
+        size_hint: None, None
+        size: "250dp", "30dp"
+        color: 0.576, 0.961, 0.325, 1
+        pos_hint: {"center_x": 0.16, "center_y": 0.11}
+        
+    Label:
+        id: result_label
+        text: "Results will be saved to combinations.txt"
+        size_hint: None, None
+        size: "250dp", "30dp"
+        color: 0.855, 0.961, 0.239, 1
+        bold: True
+        pos_hint: {"center_x": 0.5, "center_y": 0.05}
